@@ -13,3 +13,6 @@ Thumbs.db
 
 # Development Reference
 sample/
+.agent/
+troubleshooting_history.md
+로컬 AI.md

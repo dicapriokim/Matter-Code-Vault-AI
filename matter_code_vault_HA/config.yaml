@@ -1,8 +1,8 @@
 name: "Matter Code Vault AI"
-version: "5.2.2"
+version: "5.2.3"
 slug: "matter_code_vault"
 description: "Matter 기기 관리 및 QR 코드 백업/복원 도구입니다."
-url: "https://github.com/your-username/Matter-Code-Vault-AI.git"
+url: "https://github.com/dicapriokim/Matter-Code-Vault-AI.git"
 startup: application
 arch:
   - aarch64

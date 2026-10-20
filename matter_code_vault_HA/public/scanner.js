@@ -214,8 +214,10 @@ async function convertHeicIfNecessary(file) {
 
 function resizeImage(file, maxDimension) {
     return new Promise((resolve, reject) => {
+        const objectUrl = URL.createObjectURL(file);
         const img = new Image();
         img.onload = () => {
+            URL.revokeObjectURL(objectUrl);
             let w = img.width, h = img.height;
             if (w > h) { if (w > maxDimension) { h *= maxDimension / w; w = maxDimension; } }
             else { if (h > maxDimension) { w *= maxDimension / h; h = maxDimension; } }
@@ -224,7 +226,11 @@ function resizeImage(file, maxDimension) {
             canvas.getContext('2d').drawImage(img, 0, 0, w, h);
             resolve(canvas.toDataURL('image/jpeg', 0.8));
         };
-        img.onerror = reject; img.src = URL.createObjectURL(file);
+        img.onerror = (err) => {
+            URL.revokeObjectURL(objectUrl);
+            reject(err);
+        };
+        img.src = objectUrl;
     });
 }
 
@@ -280,7 +286,16 @@ async function executeAiAnalysis(base64Data) {
             })
         });
         const reasoningData = await reasoningRes.json();
-        const info = JSON.parse(reasoningData.choices?.[0]?.message?.content || "{}");
+        const rawContent = reasoningData.choices?.[0]?.message?.content || "{}";
+        const jsonMatch = rawContent.match(/\{[\s\S]*\}/);
+        let info = {};
+        if (jsonMatch) {
+            try {
+                info = JSON.parse(jsonMatch[0]);
+            } catch (parseErr) {
+                console.warn("[AI-JSON] Safe parse fallback triggered:", parseErr);
+            }
+        }
 
         // --- Algorithmic Voting & Auto-Correction for Slashed Zeros & LCD Distortion (v5.1.2) ---
         let finalCode = info.code ? info.code.replace(/-/g, '') : '';

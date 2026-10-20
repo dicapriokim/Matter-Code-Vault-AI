@@ -1,4 +1,4 @@
-# Matter Code Vault AI (v5.2.2)
+# Matter Code Vault AI (v5.2.3)
 
 [영문 가이드는 아래로 스크롤하세요. / Scroll down for the English guide.]
 
@@ -8,7 +8,7 @@
 
 ## 🇰🇷 한국어 설명서 (Korean Version)
 
-> **Matter 기기 페어링 코드 & QR 전용 안전 백업/관리 Home Assistant 애드온 (v5.2.2)**
+> **Matter 기기 페어링 코드 & QR 전용 안전 백업/관리 Home Assistant 애드온 (v5.2.3)**
 
 **Matter Code Vault**는 Home Assistant(HA) 환경에서 복잡한 스마트홈 **Matter 기기의 QR 코드, 11자리 페어링 설정 코드, 기기 정보(설치 위치, 제조사, 카테고리)를 안전하게 백업 및 복원하고 열전사 라벨 프린터용 라벨을 생성해 주는 전문 관리 애드온**입니다.
 
@@ -69,8 +69,9 @@ https://github.com/dicapriokim/Matter-Code-Vault-AI.git
 
 ---
 
-### 🏆 공식 릴리즈 내역 (v5.2.2)
+### 🏆 공식 릴리즈 내역 (v5.2.3)
 
+- **AI 작명 프롬프트 고도화 및 JSON 안전 파싱 (v5.2.3)**: 기기 작명 추천 시 오타 자동 교정 및 이모지/특수문자 차단 규칙을 적용하고, AI 비전/추론 판독 시 JSON 정규식 안전 파싱 및 이미지 객체 메모리 자동 해제(`revokeObjectURL`)를 적용하여 안정성을 극대화.
 - **AI 프록시 타임아웃 180초 연장 (v5.2.2)**: N95 미니 PC 등 GPU가 없는 로컬 CPU 환경에서 AI 추론 연산이 끊기지 않도록 대기 시간을 180초로 최적화.
 - **AI 응답 에러 핸들링 & 시스템 프롬프트 독립 전송 (v5.2.1)**: AI 프록시 에러 시 UI 경고창 시각화 및 맥락 인식률 극대화.
 - **Verhoeff 체크섬 오인식 교정 (v5.1.7)**: 11자리 페어링 코드 무결성 검증 및 자가 복구 파이프라인 탑재.
@@ -80,7 +81,7 @@ https://github.com/dicapriokim/Matter-Code-Vault-AI.git
 
 ## 🇺🇸 English Version
 
-> **Dedicated Home Assistant Add-on for Matter Device Pairing Code & QR Backup/Management (v5.2.2)**
+> **Dedicated Home Assistant Add-on for Matter Device Pairing Code & QR Backup/Management (v5.2.3)**
 
 **Matter Code Vault** is a specialized Home Assistant (HA) add-on designed to **securely back up and restore complex Matter device QR codes, 11-digit setup codes, and device metadata (locations, manufacturers, categories), as well as generate label images for thermal label printers**.
 
@@ -141,8 +142,9 @@ To optionally use AI-driven OCR correction and smart naming recommendations, set
 
 ---
 
-### 🏆 Official Release (v5.2.2)
+### 🏆 Official Release (v5.2.3)
 
+- **Enhanced AI Naming & Safe JSON Parsing (v5.2.3)**: Applied strict naming instructions (typo auto-correction, emoji/symbol block), safe regex JSON parsing for AI scan analysis, and automatic memory cleanup (`revokeObjectURL`).
 - **AI Proxy Timeout Extension (v5.2.2)**: Extended timeout to 180s for low-end hardware (e.g., N95 Mini PC).
 - **AI Error Handling & System Prompt Isolation (v5.2.1)**: Visual UI error alerts and isolated system prompt role.
 - **Verhoeff Checksum Auto-Correction (v5.1.7)**: Mathematical validation and self-healing pipeline for setup codes.
@@ -150,7 +152,7 @@ To optionally use AI-driven OCR correction and smart naming recommendations, set
 
 ---
 
-Designed by **돼지지렁이 (PigWorm)** v.5.2.2
+Designed by **돼지지렁이 (PigWorm)** v.5.2.3
 
 ### 📄 License
 This project is distributed under the **MIT License**.  

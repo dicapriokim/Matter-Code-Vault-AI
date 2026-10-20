@@ -1,7 +1,7 @@
 // Constants are now managed globally in script.js
 
 async function askLocalAI(prompt, model, isJson = false, systemInstruction = null) {
-    const targetModel = model || window.REASONING_MODEL || "qwen-3b";
+    const targetModel = model || window.REASONING_MODEL || "qwen2.5:3b";
     const proxyUrl = window.AI_PROXY_URL || "api/ai";
     
     const messages = [];
@@ -76,7 +76,7 @@ async function sendAiQuery() {
     input.value = '';
 
     const systemInstruction = "너는 스마트홈, IoT, Matter 표준 전문 AI 어시스턴트야. 별도의 언급이 없더라도 모든 답변은 스마트홈, 홈 자동화, IoT 기기 맥락에서 전문적으로 답변해줘. 브랜드명(예: 아카라, 필립스 휴 등)은 일반 명사가 아닌 IoT 제품 브랜드로 인식해야 해.";
-    const model = window.REASONING_MODEL || "qwen-3b";
+    const model = window.REASONING_MODEL || "qwen2.5:3b";
     
     // Pass systemInstruction cleanly
     const response = await askLocalAI(query, model, false, systemInstruction);
@@ -112,17 +112,29 @@ async function suggestDeviceName() {
         if(statusEl) statusEl.classList.remove('hidden');
         if(nameInput) nameInput.placeholder = "AI가 멋진 이름을 생각 중...";
         
-        const prompt = `Matter 기기 이름을 한국어로 간결하게 추천해줘. 제조사: ${manufacturer}, 기기 종류: ${type}, 설치 장소: ${location || '미지정'}. 결과만 텍스트로 출력.`;
+        const namingSystemInstruction = [
+            "너는 스마트홈 기기 작명 전문가이자 뛰어난 오타 교정기야.",
+            "주어진 정보를 바탕으로 명백한 오타를 스스로 교정하고, 직관적인 한국어 기기 이름을 추천해.",
+            "[절대 규칙]",
+            "1. 명백한 오타는 자동 교정할 것 (예: 플립스 섹서 -> Philips 센서, 스위찌 -> 스위치, 전등/램프 -> 조명, 도워락 -> 도어락)",
+            "2. 이모지(💡, 🚪 등), 특수기호, 따옴표, 괄호((), [])는 절대 사용 금지.",
+            "3. 부연 설명 없이 오직 '추천 이름'만 한 줄의 텍스트로 출력할 것."
+        ].join("\n");
+
+        const prompt = `제조사: ${manufacturer}, 기기 종류: ${type}, 설치 장소: ${location || '미지정'}\n추천 기기 이름:`;
 
         console.log("[AI-Naming] Requesting suggestion for:", { manufacturer, type, location });
-        const model = window.REASONING_MODEL || "qwen-3b";
-        const result = await askLocalAI(prompt, model, false);
+        const model = window.REASONING_MODEL || "qwen2.5:3b";
+        const result = await askLocalAI(prompt, model, false, namingSystemInstruction);
         
         if (result && result.text !== undefined) {
-            const suggestion = result.text;
-            if (suggestion.trim() && nameInput) { 
-                console.log("[AI-Naming] Success:", suggestion);
-                nameInput.value = suggestion.trim(); 
+            const cleanedSuggestion = result.text
+                .replace(/["'`()\[\]]/g, '')
+                .split('\n')[0]
+                .trim();
+            if (cleanedSuggestion && nameInput) { 
+                console.log("[AI-Naming] Success:", cleanedSuggestion);
+                nameInput.value = cleanedSuggestion; 
                 showToast("이름이 추천되었습니다!"); 
             } else {
                 console.error("[AI-Naming] Empty response from AI.");
